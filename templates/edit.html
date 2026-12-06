@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Task | Flask SQLite To-Do</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f7fb; color: #1f2937; margin: 0; padding: 40px 20px; }
+        .container { max-width: 520px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+        h1 { color: #1d4ed8; margin-top: 0; }
+        input[type="text"] { width: 100%; box-sizing: border-box; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; margin-bottom: 16px; }
+        label { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; font-weight: 500; }
+        .actions { display: flex; gap: 10px; }
+        button, a { padding: 10px 18px; border: none; border-radius: 8px; font-weight: 600; text-decoration: none; cursor: pointer; font-size: 0.95rem; }
+        .btn-save { background: #2563eb; color: #fff; }
+        .btn-cancel { background: #e5e7eb; color: #374151; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Edit Task</h1>
+        <form method="POST">
+            <input type="text" name="title" value="{{ task.title }}" maxlength="200" required>
+            <label>
+                <input type="checkbox" name="completed" {% if task.completed %}checked{% endif %}>
+                Mark as completed
+            </label>
+            <div class="actions">
+                <button type="submit" class="btn-save">Save Changes</button>
+                <a href="{{ url_for('index') }}" class="btn-cancel">Cancel</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
